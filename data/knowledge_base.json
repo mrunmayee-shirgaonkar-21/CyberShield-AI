@@ -1,0 +1,77 @@
+[
+  {
+    "id": "it_act_sec_66",
+    "title": "IT Act 2000 - Section 66: Hacking and Cyber Crimes",
+    "content": "Section 66 of the Information Technology Act, 2000 deals with computer-related offenses. Section 66C prescribes punishment for identity theft, stating that whoever fraudulently makes use of the electronic signature, password or any other unique identification feature of any other person, shall be punished with imprisonment up to 3 years and a fine. Section 66D covers cheating by personation by using a computer resource, which includes phishing and fake banking calls. Section 66E deals with violation of privacy, punishing the capturing, publishing or transmitting of the image of a private area of any person without consent."
+  },
+  {
+    "id": "dpdp_act_rights",
+    "title": "Digital Personal Data Protection (DPDP) Act 2023 - User Rights",
+    "content": "The DPDP Act 2023 grants significant rights to individuals (Data Principals) regarding their personal data. It includes the Right to Information about personal data, meaning individuals can ask companies what data is being processed and for what purpose. It grants the Right to Correction and Erasure, allowing individuals to demand that companies delete or correct inaccurate data. It also mandates the Right to Grievance Redressal and the Right to Nominate a person in case of death or incapacity. Companies (Data Fiduciaries) must obtain clear, affirmative consent before processing personal data."
+  },
+  {
+    "id": "cyberstalking_laws",
+    "title": "Cyberstalking and Online Harassment Laws in India",
+    "content": "Cyberstalking and online harassment are criminal offenses in India. Under the Bharatiya Nyaya Sanhita (BNS) / Indian Penal Code, Section 354D defines stalking, which includes monitoring a woman's use of the internet, email, or any other form of electronic communication without her consent. It carries a penalty of imprisonment. Section 509 penalizes words, gestures, or acts intended to insult the modesty of a woman, which applies to abusive online messages or emails. Victims can report these offenses anonymously via the National Cyber Crime Reporting Portal (cybercrime.gov.in)."
+  },
+  {
+    "id": "digital_arrest_scam",
+    "title": "Digital Arrest Extortion Scam",
+    "content": "A 'Digital Arrest' scam is a severe form of cyber extortion. Scammers impersonate officers from the CBI, Customs, Police, or ED on video calls (often via Skype or WhatsApp). They falsely claim a package with illegal goods (like drugs or fake passports) is registered under your Aadhaar card or phone number. They then force you to stay on camera in a 'digital arrest' and demand a 'security deposit' or 'clearance fee' to be transferred to a 'secret RBI account' to drop the charges. Reality: No Indian law enforcement agency can arrest you over a video call or ask for money to drop an investigation. Always disconnect and call 1930."
+  },
+  {
+    "id": "reporting_cybercrime",
+    "title": "How to Report Cybercrime in India - The Golden Hour",
+    "content": "Reporting financial cybercrimes immediately is crucial. The 'Golden Hour' refers to the first 1-2 hours after a fraudulent transaction. If you report the fraud within this window by dialing the National Cyber Crime Helpline at 1930, the authorities have a high chance of freezing the fraudulent transaction and saving your funds. You can also file a detailed complaint on www.cybercrime.gov.in. Keep all evidence ready, including transaction IDs, bank statements, screenshots, and call logs. Do not delete any messages or emails related to the scam."
+  },
+  {
+    "id": "otp_scams",
+    "title": "OTP Scam Prevention",
+    "content": "An OTP (One-Time Password) scam occurs when fraud callers pose as bank representatives, KYC officers, or courier services to trick you into reading out the security code sent to your phone. Sharing an OTP bypasses banking and transaction firewalls, granting hackers immediate access to drain funds or reset your account passwords. Remember, banks and reputable institutions will never ask for your OTP. Read SMS messages carefully to confirm if an OTP is for debiting funds or reset commands before typing it."
+  },
+  {
+    "id": "phishing_attacks",
+    "title": "Phishing and Deceptive Links",
+    "content": "Phishing is a social engineering technique where attackers send emails, SMS, or social messages disguised as trusted corporations (like banks, courier services, or streaming sites). They lure you into clicking links that lead to fake login pages designed to harvest credentials or install spyware. Always verify domain extensions (e.g., support@paypa1-security.com is fake). Avoid clicking on unverified links and access service portals by manually entering official web addresses in your browser."
+  },
+  {
+    "id": "upi_frauds",
+    "title": "UPI Payment Fraud & QR Code Scams",
+    "content": "UPI frauds exploit the ease of instant transactions on apps like GPay, PhonePe, and BHIM. Scammers send fake 'money requests' or QR codes claiming that scanning them will transfer a prize or refund to your account. Remember the golden rule of UPI: You only enter your UPI PIN to send or debit money, never to receive it. Always verify the recipient's name in your app before authorizing any UPI payments."
+  },
+  {
+    "id": "job_scams",
+    "title": "Fake Job Offers & Work-from-Home Fraud",
+    "content": "Fake job scams target job seekers by offering simple, high-paying work-from-home tasks (like liking YouTube videos, rating hotels, or posting reviews). Attackers pay small commissions early to build trust, then request 'security deposits', 'processing fees', or 'cryptocurrency investments' to unlock higher payouts. Once you pay significant funds, they lock your account. Genuine employers will never ask for payment to start a job or withdraw earnings."
+  },
+  {
+    "id": "ransomware_attacks",
+    "title": "Ransomware Attack Prevention & Recovery",
+    "content": "Ransomware is malware that encrypts files on a device, locking the user out, and displays a demand for cryptocurrency payment to decrypt them. Prevent ransomware by maintaining automated offline backups, updating your antivirus database weekly, and avoiding downloads from unverified portals. If infected, isolate the device from networks immediately, do not pay the ransom (which rarely guarantees file recovery), and report to cyber cells."
+  },
+  {
+    "id": "social_media_privacy",
+    "title": "Social Media Privacy Settings & Profiling",
+    "content": "Cybercriminals scrape personal information (check-ins, family names, school details, birthdays) from public social media profiles to engineer targeted phishing attacks or commit identity theft. Protect your privacy by setting profiles to private, auditing follower lists regularly, disabling geotagging on photos, and restricting messaging permissions from strangers on Instagram, Facebook, and LinkedIn."
+  },
+  {
+    "id": "safe_browsing",
+    "title": "Safe Browsing Practices & Public Wi-Fi Risks",
+    "content": "Safe browsing involves surfing the internet while minimizing risks of drive-by malware downloads or credential theft. Check that site URLs begin with HTTPS and display the padlock icon. Avoid entering passwords or checking bank accounts while connected to public coffee shop or airport Wi-Fi, which can be intercepted by hackers on the same network using 'Man-in-the-Middle' techniques."
+  },
+  {
+    "id": "senior_citizen_safety",
+    "title": "Senior Citizen Cybersecurity & Financial Fraud",
+    "content": "Senior citizens are major targets for cybercriminals due to unfamiliarity with modern banking features. Fraudsters call seniors claiming their pension is suspended, their account is blocked, or offering high-yield mock investment schemes. Seniors should never share OTPs/PINs, download remote desk utilities (like AnyDesk) at a caller's request, and should always consult family members before making large transfers."
+  },
+  {
+    "id": "child_safety",
+    "title": "Child Online Safety and Cyberbullying Prevention",
+    "content": "Children are vulnerable to cyberbullying, privacy leaks, and online predators on gaming and social channels. Parents should install safety controls (like Google Family Link), keep devices in shared living areas, and teach children never to share their school names, real names, or photos with online gaming friends. Encourage kids to speak up if they experience harassment or threats."
+  },
+  {
+    "id": "deepfakes",
+    "title": "Deepfake Scams & AI Voice Cloning Fraud",
+    "content": "Deepfakes and AI voice cloning use artificial intelligence to spoof family members' voices or faces in video and audio clips. Scammers call victims using a cloned voice of a relative, claiming an emergency (like arrest or accident) and demanding urgent money transfers. If you receive an urgent call from a family member from an unknown number, hang up and dial their saved phone number directly to verify the story."
+  }
+]

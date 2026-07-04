@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberShield AI is an intelligent cyber safety, scam prevention, and digital rights awareness assistant. Learn about cybersecurity laws, protect yourself from online frauds, and take the Cyber Safety Quiz.">
+  <meta name="keywords" content="cybersecurity, cyber safety, digital rights, scam prevention, online security, India cyber laws, IT Act, DPDP Act, phishing, OTP scam">
+  <title>CyberShield AI: Cyber Safety & Digital Rights Assistant</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Animated Background Orbs -->
+  <div class="bg-glow-container">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="logo-text">
+          <h1>CyberShield <span>AI</span></h1>
+          <p>Cyber Safety & Digital Rights Assistant</p>
+        </div>
+      </div>
+      <div class="system-status">
+        <span class="status-indicator online"></span>
+        <span class="status-text">SECURE GATEWAY ACTIVE</span>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      <!-- Left Sidebar: Menu & Actions -->
+      <aside class="sidebar" id="app-sidebar">
+        <!-- Section: Emergency Reporting -->
+        <div class="sidebar-section emergency-box">
+          <h3><i class="fa-solid fa-triangle-exclamation"></i> Immediate Help</h3>
+          <p>Victim of Cybercrime in India?</p>
+          <div class="emergency-actions">
+            <a href="tel:1930" class="btn btn-emergency btn-call">
+              <i class="fa-solid fa-phone"></i> Call 1930 (Helpline)
+            </a>
+            <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" class="btn btn-emergency btn-portal">
+              <i class="fa-solid fa-globe"></i> File Cyber Report
+            </a>
+          </div>
+        </div>
+
+        <!-- Section: Main Menu Quick Replies -->
+        <div class="sidebar-section">
+          <h3><i class="fa-solid fa-bars"></i> Main Topics</h3>
+          <div class="accordion-container">
+            <!-- Accordion Item 1: Online Safety -->
+            <div class="accordion-item">
+              <button type="button" class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span><i class="fa-solid fa-lock"></i> Online Safety</span>
+                <i class="fa-solid fa-chevron-down arrow"></i>
+              </button>
+              <div class="accordion-content">
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('Password Security')">Password Security</button>
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('Safe Browsing')">Safe Browsing</button>
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('Social Media Privacy')">Social Media Privacy</button>
+              </div>
+            </div>
+
+            <!-- Accordion Item 2: Scam Awareness -->
+            <div class="accordion-item">
+              <button type="button" class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span><i class="fa-solid fa-fish"></i> Scam Awareness</span>
+                <i class="fa-solid fa-chevron-down arrow"></i>
+              </button>
+              <div class="accordion-content">
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('Phishing')">Phishing</button>
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('OTP Scam')">OTP Scam</button>
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('UPI Fraud')">UPI Fraud</button>
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('Fake Job Scam')">Fake Job Scam</button>
+              </div>
+            </div>
+
+            <!-- Accordion Item 3: Cyber Laws -->
+            <div class="accordion-item">
+              <button type="button" class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span><i class="fa-solid fa-scale-balanced"></i> Cyber Laws</span>
+                <i class="fa-solid fa-chevron-down arrow"></i>
+              </button>
+              <div class="accordion-content">
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('IT Act 2000')">IT Act 2000</button>
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('DPDP Act 2023')">DPDP Act 2023</button>
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('How to report cybercrime')">Cybercrime Reporting</button>
+              </div>
+            </div>
+
+            <!-- Accordion Item 4: Women Safety -->
+            <div class="accordion-item">
+              <button type="button" class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span><i class="fa-solid fa-person-dress"></i> Women Safety</span>
+                <i class="fa-solid fa-chevron-down arrow"></i>
+              </button>
+              <div class="accordion-content">
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('Cyberstalking')">Cyberstalking</button>
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('Online Harassment')">Online Harassment</button>
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('Privacy Protection')">Privacy Protection</button>
+              </div>
+            </div>
+
+            <!-- Accordion Item 5: Parent Zone -->
+            <div class="accordion-item">
+              <button type="button" class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span><i class="fa-solid fa-children"></i> Parent Zone</span>
+                <i class="fa-solid fa-chevron-down arrow"></i>
+              </button>
+              <div class="accordion-content">
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('Child Online Safety')">Child Online Safety</button>
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('Cyberbullying')">Cyberbullying</button>
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('Gaming Risks')">Gaming Risks</button>
+              </div>
+            </div>
+
+            <!-- Accordion Item 6: Senior Citizen Safety -->
+            <div class="accordion-item">
+              <button type="button" class="accordion-header" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span><i class="fa-solid fa-user-shield"></i> Senior Citizen Safety</span>
+                <i class="fa-solid fa-chevron-down arrow"></i>
+              </button>
+              <div class="accordion-content">
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('Banking Frauds')">Banking Frauds</button>
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('Fake Calls')">Fake Calls</button>
+                <button type="button" class="quick-reply-btn" onclick="sendQuickReply('Investment Scams')">Investment Scams</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Scam Checker Tool -->
+        <div class="sidebar-section scam-box">
+          <h3><i class="fa-solid fa-magnifying-glass-shield"></i> Scam Checker Tool</h3>
+          <p style="font-size: 0.85rem; margin-bottom: 10px; color: var(--text-muted);">Check if a link, phone number, or message is a scam:</p>
+          <div class="scam-checker-input-group" style="display: flex; flex-direction: column; gap: 8px;">
+            <textarea id="scam-checker-input" placeholder="Paste link, phone number, or message text here..." style="width: 100%; height: 60px; padding: 8px; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color); background: rgba(15, 23, 42, 0.4); color: var(--text-main); font-family: inherit; font-size: 0.85rem; resize: none; outline: none;"></textarea>
+            <button class="btn btn-primary" onclick="checkScam()" style="width: 100%; padding: 8px; border-radius: var(--border-radius-sm); font-size: 0.85rem;">Verify Content</button>
+          </div>
+          <div id="scam-checker-result" class="scam-result-box" style="margin-top: 10px; font-size: 0.85rem; display: none;"></div>
+        </div>
+
+        <!-- Section: Interactive Quiz Widget -->
+        <div class="sidebar-section quiz-box">
+          <h3><i class="fa-solid fa-trophy"></i> Cyber Safety Quiz</h3>
+          <div id="quiz-container">
+            <div id="quiz-start-screen" class="quiz-screen active">
+              <p>Test your knowledge and earn your Cyber Safety Badge!</p>
+              <button class="btn btn-primary" onclick="startQuiz()" id="start-quiz-btn">Start Quiz</button>
+            </div>
+            <div id="quiz-question-screen" class="quiz-screen">
+              <div class="quiz-progress">
+                <span id="quiz-progress-text">Question 1 of 5</span>
+                <div class="progress-bar-bg"><div id="quiz-progress-bar" style="width: 20%;"></div></div>
+              </div>
+              <p id="quiz-question-text" class="quiz-question"></p>
+              <div id="quiz-options-container" class="quiz-options"></div>
+            </div>
+            <div id="quiz-result-screen" class="quiz-screen">
+              <h4 id="quiz-score-title">Quiz Finished!</h4>
+              <p id="quiz-score-text"></p>
+              <div id="quiz-badge-container"></div>
+              <button class="btn btn-secondary" onclick="restartQuiz()">Try Again</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Chat Console -->
+      <section class="chat-container">
+        <!-- Chat Header -->
+        <div class="chat-header">
+          <div class="chat-bot-info">
+            <div class="bot-avatar">
+              <i class="fa-solid fa-user-astronaut"></i>
+              <span class="active-dot"></span>
+            </div>
+            <div>
+              <h3>CyberShield Agent</h3>
+              <p><span class="pulsing-text">Agent is ready to assist</span></p>
+            </div>
+          </div>
+          <div class="chat-actions">
+            <button class="icon-btn" onclick="exportChat()" title="Export Chat History" style="margin-right: 5px;">
+              <i class="fa-solid fa-download"></i>
+            </button>
+            <button class="icon-btn" onclick="clearChat()" title="Clear Chat History" style="margin-right: 5px;">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+            <button class="icon-btn" onclick="toggleSidebar()" title="Toggle Sidebar" id="sidebar-toggle-btn">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-messages" id="chat-messages-container">
+          <!-- Initial bot greeting will be inserted here via JS -->
+        </div>
+
+        <!-- Chat Quick Suggestions (Carousel/Pills under input) -->
+        <div class="chat-suggestions-bar">
+          <button type="button" class="suggestion-pill" onclick="sendQuickReply('Someone asked for my OTP.')">"Someone asked for my OTP"</button>
+          <button type="button" class="suggestion-pill" onclick="sendQuickReply('How do I know if an email is phishing?')">"How to detect phishing?"</button>
+          <button type="button" class="suggestion-pill" onclick="sendQuickReply('I am being harassed online.')">"I'm harassed online"</button>
+          <button type="button" class="suggestion-pill" onclick="sendQuickReply('My father got a suspicious bank call.')">"Suspicious bank call"</button>
+        </div>
+
+        <!-- Chat Input Form -->
+        <form class="chat-input-area" id="chat-form" onsubmit="handleChatSubmit(event)">
+          <button type="button" class="input-action-btn" id="voice-input-btn" title="Voice Input" onclick="toggleVoiceInput()">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+          <input type="text" id="chat-input" placeholder="Type a cybersecurity question, law, or threat..." autocomplete="off" required>
+          <button type="submit" class="send-btn" id="send-btn" title="Send Message">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 CyberShield AI. Created for Lenovo Gen AI Internship. Educating for a safer digital India.</p>
+    </footer>
+  </div>
+
+  <!-- Markdown Parser -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

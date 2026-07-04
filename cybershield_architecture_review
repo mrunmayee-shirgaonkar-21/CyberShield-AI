@@ -1,0 +1,75 @@
+# 🛡️ CyberShield AI: Technical Architecture Document
+
+This document outlines the design, technologies, and workflow of the **CyberShield AI: Cyber Safety & Digital Rights Assistant** application. The project is designed with a hybrid architecture consisting of a high-fidelity, responsive client-side interface and an optional Retrieval-Augmented Generation (RAG) backend pipeline.
+
+---
+
+## 1. Architectural Overview
+
+```mermaid
+graph TD
+    User([User Query]) --> Input[Frontend: script.js]
+    Input --> ModeCheck{Operation Mode?}
+    
+    %% Client-side flow
+    ModeCheck -->|Offline/Demonstration| ClientMatch[Intent Keyword Processor]
+    ClientMatch -->|Search Keywords| JSArray[(Local Knowledgebase Array)]
+    JSArray -->|Match Found| BotResponse[Structured 4-Part Card UI]
+    JSArray -->|No Match| Fallback[Helpful Cyber Fallback Response]
+    
+    %% RAG-side flow
+    ModeCheck -->|Production API| APIRequest[FastAPI Server]
+    APIRequest -->|Vector Embedding| VectorDB[(FAISS Index)]
+    VectorDB -->|Cosine Similarity| Retrieve[Retrieve Relevant Safety Context]
+    Retrieve --> LLM[LLM: Gemini/Local Model]
+    LLM -->|Generate Natural Text| APIResponse[API JSON Response]
+    APIResponse --> BotResponse
+```
+
+---
+
+## 2. Frontend Technology Stack (Client-Side)
+
+The frontend is built as a Single Page Application (SPA) utilizing modern browser capabilities for zero dependencies and high performance:
+
+*   **HTML5 (Structure):** Semantic structure featuring an interactive cyber safety dashboard, emergency hotline shortcuts, category-based accordions, and a scroll-locked chat console.
+*   **CSS3 (Styling & Design System):** Custom glassmorphic styling, neon accent colors, dark mode defaults, variables for styling consistency, dynamic hover micro-animations, and full responsive design using Flexbox and Grid.
+*   **JavaScript (ES6 - Application Logic):**
+    *   **Intent Matching Engine:** Normalizes and parses user input, checking query substrings against a curated array of target keywords. It dynamically weights matches to select the most relevant safety information cards.
+    *   **Stateful Quiz Engine:** Handles a 5-question multiple-choice interactive quiz. Tracks progress, highlights correct/incorrect answers dynamically, calculates scores, and rewards badges (e.g., "Cyber Guard").
+    *   **Voice Integration (Web Speech API):** Uses `webkitSpeechRecognition` to enable voice-to-text input, allowing hands-free accessibility.
+    *   **Typing Simulation:** Features a delayed typing animation wrapper to simulate an AI thinking process.
+
+---
+
+## 3. Backend Technology Stack (RAG Pipeline)
+
+For a production environment, the backend transitions to a **Retrieval-Augmented Generation (RAG)** pipeline to answer complex, off-template queries dynamically:
+
+*   **FastAPI (Backend Web Server):** A Python web framework that exposes RESTful endpoints (e.g., `/api/chat`) for the frontend to query via `fetch()`.
+*   **FAISS (Facebook AI Similarity Search - Vector DB):** A library for efficient similarity search and clustering of dense vectors. The reference safety manuals, laws (IT Act, DPDP Act), and threat lists are broken down into small semantic chunks, embedded, and stored inside the FAISS index.
+*   **Sentence Transformers (Embeddings):** A Python framework used to convert raw text chunks and user queries into dense 384-dimensional or 768-dimensional vector embeddings (using models like `all-MiniLM-L6-v2`).
+*   **Large Language Model (LLM):** Generates responses by feeding the user query combined with the context retrieved from the FAISS database (preventing hallucinations).
+
+---
+
+## 4. The Two Workflows Explained
+
+### A. Offline Intent Mapping (Current Active State)
+1. **User input is received** via typing or voice transcription.
+2. The query is **normalized** (lowercased, punctuation removed).
+3. The query string is tested against keywords inside `knowledgeBase`. For instance, `"What is digital arrest?"` matches the keyword `'digital arrest'`.
+4. The system directly pulls the matching pre-configured JSON object containing the **Title, Explanation, Importance, Safety Tips, and Actionable Recommendation**.
+5. It formats the object into a stylized HTML container and appends it to the chat.
+
+### B. Retrieval-Augmented Generation (RAG Pipeline)
+1. **User input is received** and sent to the FastAPI `/chat` endpoint.
+2. The endpoint converts the query into a **vector representation** using an embedding model.
+3. The system query is compared against the **FAISS index** using cosine similarity to find the top $K$ matching safety text chunks.
+4. The retrieved chunks are placed into an **LLM Prompt Context Template**:
+   ```text
+   You are CyberShield AI. Use the following verified safety context to answer the user query:
+   [Retrieved FAISS Context Chunks]
+   User Query: [User Question]
+   ```
+5. The LLM generates a personalized safety response, which is sent back to the frontend.

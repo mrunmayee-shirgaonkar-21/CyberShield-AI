@@ -41,6 +41,16 @@
       </div>
     </header>
 
+    <!-- Latest Scams News Ticker -->
+    <div class="news-ticker-container">
+      <div class="ticker-label"><i class="fa-solid fa-bullhorn"></i> LATEST SCAM ALERTS:</div>
+      <div class="ticker-content">
+        <div class="ticker-scroll" id="ticker-scroll">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
     <!-- Main Content Area -->
     <main class="app-main">
       <!-- Left Sidebar: Menu & Actions -->
@@ -56,6 +66,9 @@
             <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" class="btn btn-emergency btn-portal">
               <i class="fa-solid fa-globe"></i> File Cyber Report
             </a>
+            <button class="btn btn-emergency btn-ai-response" onclick="startEmergencyMode()" style="background: linear-gradient(135deg, #ff0f47, #d90033); color: white; border: none; font-weight: bold; cursor: pointer;">
+              <i class="fa-solid fa-robot"></i> AI Incident Response
+            </button>
           </div>
         </div>
 
@@ -146,11 +159,11 @@
 
         <!-- Section: Scam Checker Tool -->
         <div class="sidebar-section scam-box">
-          <h3><i class="fa-solid fa-magnifying-glass-shield"></i> Scam Checker Tool</h3>
-          <p style="font-size: 0.85rem; margin-bottom: 10px; color: var(--text-muted);">Check if a link, phone number, or message is a scam:</p>
+          <h3><i class="fa-solid fa-magnifying-glass-shield"></i> AI Scam Analyzer</h3>
+          <p style="font-size: 0.85rem; margin-bottom: 10px; color: var(--text-muted);">Paste suspicious emails, url's, SMS, or WhatsApp chats below for AI security review:</p>
           <div class="scam-checker-input-group" style="display: flex; flex-direction: column; gap: 8px;">
-            <textarea id="scam-checker-input" placeholder="Paste link, phone number, or message text here..." style="width: 100%; height: 60px; padding: 8px; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color); background: rgba(15, 23, 42, 0.4); color: var(--text-main); font-family: inherit; font-size: 0.85rem; resize: none; outline: none;"></textarea>
-            <button class="btn btn-primary" onclick="checkScam()" style="width: 100%; padding: 8px; border-radius: var(--border-radius-sm); font-size: 0.85rem;">Verify Content</button>
+            <textarea id="scam-checker-input" placeholder="Paste full message or conversation here..." style="width: 100%; height: 100px; padding: 8px; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color); background: rgba(15, 23, 42, 0.4); color: var(--text-main); font-family: inherit; font-size: 0.85rem; resize: vertical; outline: none;"></textarea>
+            <button class="btn btn-primary" onclick="checkScamAI()" style="width: 100%; padding: 8px; border-radius: var(--border-radius-sm); font-size: 0.85rem;"><i class="fa-solid fa-brain"></i> Analyze Conversation</button>
           </div>
           <div id="scam-checker-result" class="scam-result-box" style="margin-top: 10px; font-size: 0.85rem; display: none;"></div>
         </div>
@@ -196,6 +209,9 @@
             </div>
           </div>
           <div class="chat-actions">
+            <button class="icon-btn" onclick="generatePoliceReport()" title="Generate Cybercrime Report" style="margin-right: 5px; color: var(--error);">
+              <i class="fa-solid fa-file-pdf"></i>
+            </button>
             <button class="icon-btn" onclick="exportChat()" title="Export Chat History" style="margin-right: 5px;">
               <i class="fa-solid fa-download"></i>
             </button>

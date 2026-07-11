@@ -123,6 +123,142 @@ async def chat_endpoint(request: ChatRequest):
             yield f"Error connecting to AI Model: {error_msg}"
         return StreamingResponse(error_stream(), media_type="text/plain")
 
+@app.post("/emergency_triage")
+async def emergency_triage_endpoint(request: ChatRequest):
+    if GROQ_API_KEY == "YOUR_API_KEY_HERE":
+        async def mock_streamer():
+            text = f"Mock Emergency Response: Please call 1930 immediately to report the incident: '{request.message}'"
+            for word in text.split(" "):
+                yield word + " "
+                await asyncio.sleep(0.1)
+        return StreamingResponse(mock_streamer(), media_type="text/plain")
+
+    try:
+        client = AsyncGroq(api_key=GROQ_API_KEY)
+        
+        system_prompt = (
+            "You are the CyberShield Incident Response Agent. You are dealing with a user who is currently "
+            "experiencing a cyber emergency (scam, hack, data loss). "
+            "Your tone must be calm, urgent, and highly structured. "
+            "Provide a prioritized, step-by-step triage list (1. 2. 3.) on what they should do IMMEDIATELY. "
+            "Always include calling the National Cybercrime Helpline 1930 if money was lost. "
+            "Keep the response concise and action-oriented."
+        )
+
+        chat_completion = await client.chat.completions.create(
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": request.message}
+            ],
+            model="llama-3.1-8b-instant",
+            stream=True
+        )
+
+        async def generate():
+            async for chunk in chat_completion:
+                if chunk.choices[0].delta.content is not None:
+                    yield chunk.choices[0].delta.content
+                await asyncio.sleep(0.01)
+                
+        return StreamingResponse(generate(), media_type="text/plain")
+
+    except Exception as e:
+        error_msg = str(e)
+        async def error_stream():
+            yield f"Error connecting to AI Model: {error_msg}"
+        return StreamingResponse(error_stream(), media_type="text/plain")
+
+@app.post("/analyze_scam")
+async def analyze_scam_endpoint(request: ChatRequest):
+    if GROQ_API_KEY == "YOUR_API_KEY_HERE":
+        return {
+            "is_suspicious": True,
+            "confidence": 85,
+            "flags": ["Mock Flag: API Key not set", "Mock Flag: Urgent tone detected"],
+            "analysis": "This is a mock response because the Groq API key is not set. Please set the API key to enable the AI Scam Analyzer."
+        }
+
+    try:
+        client = AsyncGroq(api_key=GROQ_API_KEY)
+        
+        system_prompt = (
+            "You are the CyberShield Scam Analyzer Agent. Your job is to analyze the provided text (email, SMS, or chat) "
+            "for scam patterns, phishing attempts, and psychological manipulation (urgency, greed, fear). "
+            "You must return the response EXCLUSIVELY as a valid JSON object with the following schema: "
+            "{ \"is_suspicious\": boolean, \"confidence\": integer (0-100), \"flags\": [list of string red flags found], \"analysis\": \"string explaining the verdict concisely\" }"
+        )
+
+        chat_completion = await client.chat.completions.create(
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": request.message}
+            ],
+            model="llama-3.1-8b-instant",
+            response_format={"type": "json_object"}
+        )
+
+        response_content = chat_completion.choices[0].message.content
+        return json.loads(response_content)
+
+    except Exception as e:
+        print(f"Error in /analyze_scam: {str(e)}")
+        # Fallback response in case of error
+        return {
+            "is_suspicious": False,
+            "confidence": 0,
+            "flags": [],
+            "analysis": f"Error analyzing text: {str(e)}"
+        }
+
+@app.post("/generate_report")
+async def generate_report_endpoint(request: ChatRequest):
+    if GROQ_API_KEY == "YOUR_API_KEY_HERE":
+        async def mock_streamer():
+            text = "Mock Report:\n\nDate: 2026-07-09\nIncident: User reported an emergency.\nAction: Advised to call 1930."
+            for word in text.split(" "):
+                yield word + " "
+                await asyncio.sleep(0.05)
+        return StreamingResponse(mock_streamer(), media_type="text/plain")
+
+    try:
+        client = AsyncGroq(api_key=GROQ_API_KEY)
+        
+        system_prompt = (
+            "You are the CyberShield AI Security Report Generator. "
+            "Your task is to analyze the following chat history between the user and the Incident Response Agent, "
+            "and extract the facts to generate a formal, professional Cybercrime Incident Report. "
+            "The report must include:\n"
+            "1. Title (e.g., Cybercrime Incident Report)\n"
+            "2. Date of Report\n"
+            "3. Summary of Incident\n"
+            "4. Suspected Vectors/Platforms\n"
+            "5. Recommended Legal Actions (e.g., File on cybercrime.gov.in, Call 1930)\n\n"
+            "Format the output strictly as plain text using clear headings. Do not include introductory conversational filler."
+        )
+
+        chat_completion = await client.chat.completions.create(
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": f"Chat History:\n{request.message}"}
+            ],
+            model="llama-3.1-8b-instant",
+            stream=True
+        )
+
+        async def generate():
+            async for chunk in chat_completion:
+                if chunk.choices[0].delta.content is not None:
+                    yield chunk.choices[0].delta.content
+                await asyncio.sleep(0.01)
+                
+        return StreamingResponse(generate(), media_type="text/plain")
+
+    except Exception as e:
+        error_msg = str(e)
+        async def error_stream():
+            yield f"Error generating report: {error_msg}"
+        return StreamingResponse(error_stream(), media_type="text/plain")
+
 # Mount static files at the root (must be after all other routes)
 from fastapi.staticfiles import StaticFiles
 app.mount("/", StaticFiles(directory=".", html=True), name="static")

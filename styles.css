@@ -150,6 +150,82 @@ body {
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
 }
 
+/* News Ticker Styles */
+.news-ticker-container {
+  display: flex;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: 12px;
+  overflow: hidden;
+  height: 40px;
+}
+
+.ticker-label {
+  background: var(--error);
+  color: white;
+  padding: 0 16px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  white-space: nowrap;
+  gap: 8px;
+  z-index: 2;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+}
+
+.ticker-content {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+}
+
+.ticker-scroll {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  white-space: nowrap;
+  position: absolute;
+  animation: tickerScroll 90s linear infinite; /* Slowed down from 45s */
+  gap: 40px;
+}
+
+.ticker-scroll:hover {
+  animation-play-state: paused;
+}
+
+.ticker-item {
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.ticker-item strong {
+  color: var(--accent);
+}
+
+.ticker-item a {
+  color: var(--accent);
+  text-decoration: underline;
+  margin-left: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.ticker-item a:hover {
+  opacity: 0.8;
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+
 .logo-area {
   display: flex;
   align-items: center;

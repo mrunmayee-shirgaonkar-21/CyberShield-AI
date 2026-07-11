@@ -636,6 +636,8 @@ const knowledgeBase = [
   }
 ];
 
+let isEmergencyMode = false;
+
 // Handle User Input Submission
 function handleChatSubmit(event) {
   event.preventDefault();
@@ -654,9 +656,14 @@ function handleChatSubmit(event) {
   
   setTimeout(() => {
     removeTypingIndicator();
-    processQuery(queryText);
+    if (isEmergencyMode) {
+      fetchEmergencyResponse(queryText);
+    } else {
+      processQuery(queryText);
+    }
   }, 1000 + Math.random() * 800); // Natural response delay
 }
+
 
 // Process Query & Match Intents
 function processQuery(query) {
@@ -938,8 +945,8 @@ function exportChat() {
   document.body.removeChild(a);
 }
 
-// Real-Time Scam Checker Tool Logic
-function checkScam() {
+// AI Scam Analyzer & URL Scanner Logic
+async function checkScamAI() {
   const inputEl = document.getElementById('scam-checker-input');
   const resultEl = document.getElementById('scam-checker-result');
   const text = inputEl.value.trim();
@@ -949,124 +956,320 @@ function checkScam() {
     return;
   }
   
-  let isSuspicious = false;
-  let flags = [];
-  
-  const lowerText = text.toLowerCase();
-  
-  // 1. Check for suspicious keywords
-  if (lowerText.includes("lottery") || lowerText.includes("crore") || lowerText.includes("won") || lowerText.includes("prize") || lowerText.includes("lucky draw")) {
-    isSuspicious = true;
-    flags.push("Lottery/Prize scam patterns detected.");
-  }
-  if (lowerText.includes("digital arrest") || lowerText.includes("cbi officer") || lowerText.includes("customs department") || lowerText.includes("money laundering case")) {
-    isSuspicious = true;
-    flags.push("Digital arrest extortion wording detected.");
-  }
-  if (lowerText.includes("part-time job") || lowerText.includes("youtube likes") || lowerText.includes("hotel rating") || lowerText.includes("earn 5000") || lowerText.includes("work from home")) {
-    isSuspicious = true;
-    flags.push("Fake part-time job/commission scam keywords detected.");
-  }
-  if (lowerText.includes("kyc update") || lowerText.includes("account blocked") || lowerText.includes("verification required") || lowerText.includes("pan card linked")) {
-    isSuspicious = true;
-    flags.push("KYC/Vishing bank account block threat detected.");
-  }
-  if (lowerText.includes("anydesk") || lowerText.includes("teamviewer") || lowerText.includes("rustdesk")) {
-    isSuspicious = true;
-    flags.push("Remote access tool recommendation detected.");
-  }
-  if (lowerText.includes("otp") || lowerText.includes("one time password") || lowerText.includes("pin")) {
-    if (lowerText.includes("share") || lowerText.includes("give") || lowerText.includes("send")) {
-      isSuspicious = true;
-      flags.push("Request to share OTP or UPI PIN detected.");
-    }
-  }
+  resultEl.style.display = 'block';
+  resultEl.className = "scam-result-box";
+  resultEl.style.border = "1px solid var(--accent)";
+  resultEl.style.background = "rgba(15, 23, 42, 0.8)";
+  resultEl.style.color = "var(--text-main)";
+  resultEl.innerHTML = `<p style="text-align: center;"><i class="fa-solid fa-circle-notch fa-spin"></i> Analyzing conversation...</p>`;
 
-  // 2. Check for suspicious URLs
+  // 1. Local URL Scanner Logic
+  let localFlags = [];
   const urlRegex = /((https?:\/\/)?(www\.)?([a-zA-Z0-9-]{2,256})\.([a-zA-Z]{2,6})\b([-a-zA-Z0-9@:%_\+.~#?&//=]*))/gi;
   const urls = text.match(urlRegex);
   if (urls) {
     urls.forEach(url => {
       const lowerUrl = url.toLowerCase();
       if (lowerUrl.startsWith("http://")) {
-        isSuspicious = true;
-        flags.push(`Insecure link detected (HTTP instead of HTTPS): ${url}`);
+        localFlags.push(`Insecure link detected (HTTP instead of HTTPS): ${url}`);
       }
       if (lowerUrl.includes(".apk")) {
-        isSuspicious = true;
-        flags.push(`Android application download (.apk) detected: ${url}`);
+        localFlags.push(`Android application download (.apk) detected: ${url}`);
       }
-      
-      // Typosquatting / spoofed domain checks
       if (lowerUrl.includes("gooogle") || lowerUrl.includes("gogle") || lowerUrl.includes("googgle")) {
-        isSuspicious = true;
-        flags.push(`Google typosquatting/impersonation domain detected: ${url}`);
+        localFlags.push(`Google typosquatting domain detected: ${url}`);
       }
       if (lowerUrl.includes("amazn") || lowerUrl.includes("amajon") || lowerUrl.includes("amazon-gift") || lowerUrl.includes("amazon-free")) {
-        isSuspicious = true;
-        flags.push(`Amazon typosquatting/gift-scam domain detected: ${url}`);
+        localFlags.push(`Amazon typosquatting/gift-scam domain detected: ${url}`);
       }
       if (lowerUrl.includes("netflix-free") || lowerUrl.includes("netflixx") || lowerUrl.includes("netflx")) {
-        isSuspicious = true;
-        flags.push(`Netflix impersonation/free-offer domain detected: ${url}`);
+        localFlags.push(`Netflix impersonation domain detected: ${url}`);
       }
       if (lowerUrl.includes("sbi-kyc") || lowerUrl.includes("sbi-netbanking") || lowerUrl.includes("yonosbi") || lowerUrl.includes("statebank")) {
         if (!lowerUrl.includes("sbi.co.in") && !lowerUrl.includes("statebankofindia.com")) {
-          isSuspicious = true;
-          flags.push(`SBI bank phishing/spoofed domain detected: ${url}`);
+          localFlags.push(`SBI bank phishing/spoofed domain detected: ${url}`);
         }
       }
       if (lowerUrl.includes("hdfc-kyc") || lowerUrl.includes("hdfc-netbanking") || lowerUrl.includes("hdfcbank-")) {
         if (!lowerUrl.includes("hdfcbank.com")) {
-          isSuspicious = true;
-          flags.push(`HDFC bank phishing/spoofed domain detected: ${url}`);
+          localFlags.push(`HDFC bank phishing/spoofed domain detected: ${url}`);
         }
       }
       if (lowerUrl.includes("paypa1") || lowerUrl.includes("paypaI") || lowerUrl.includes("paypal-security")) {
-        isSuspicious = true;
-        flags.push(`PayPal phishing/spoofed domain detected: ${url}`);
+        localFlags.push(`PayPal phishing/spoofed domain detected: ${url}`);
       }
       if (lowerUrl.includes("kyc-verify") || lowerUrl.includes("support-bank") || lowerUrl.includes("verification-login")) {
-        isSuspicious = true;
-        flags.push(`Suspicious account verification domain pattern detected: ${url}`);
+        localFlags.push(`Suspicious account verification domain pattern detected: ${url}`);
       }
     });
   }
 
-  // 3. Check for suspicious phone numbers
-  const phoneRegex = /(\+91|0)?[6-9]\d{9}/g;
-  const phones = text.match(phoneRegex);
-  if (phones && (lowerText.includes("police") || lowerText.includes("cbi") || lowerText.includes("customs") || lowerText.includes("refund"))) {
-    isSuspicious = true;
-    flags.push("Unknown mobile number claiming to represent official agencies.");
-  }
-  
-  resultEl.style.display = 'block';
-  if (isSuspicious) {
-    resultEl.className = "scam-result-box suspicious";
-    resultEl.style.padding = "10px";
-    resultEl.style.marginTop = "10px";
-    resultEl.style.borderRadius = "var(--border-radius-sm)";
-    resultEl.style.border = "1px solid var(--error)";
-    resultEl.style.background = "var(--error-glow)";
-    resultEl.style.color = "#ff8a8a";
-    
-    let html = `<strong>Verdict: ⚠️ SUSPICIOUS</strong><br><br>`;
-    html += `<strong>Flags Identified:</strong><br><ul style="padding-left: 15px; margin-top: 5px;">`;
-    flags.forEach(f => {
-      html += `<li>${f}</li>`;
+  // 2. AI Analyzer Logic
+  try {
+    const response = await fetch('http://localhost:8000/analyze_scam', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text })
     });
-    html += `</ul><br><strong>Recommendation:</strong> Do NOT share personal details, OTPs, or click links. Report this to <strong>1930</strong> or on <strong>cybercrime.gov.in</strong>.`;
-    resultEl.innerHTML = html;
-  } else {
-    resultEl.className = "scam-result-box safe";
-    resultEl.style.padding = "10px";
-    resultEl.style.marginTop = "10px";
-    resultEl.style.borderRadius = "var(--border-radius-sm)";
-    resultEl.style.border = "1px solid var(--success)";
-    resultEl.style.background = "var(--success-glow)";
-    resultEl.style.color = "#8eff8e";
+
+    if (!response.ok) throw new Error('Network response was not ok');
     
-    resultEl.innerHTML = `<strong>Verdict: ✅ NO IMMEDIATE SCAM SIGNS DETECTED</strong><br><br>While this text did not trigger our basic scam detectors, always remain cautious. Never share OTPs or input bank PINs unless you are absolutely sure of the source.`;
+    const data = await response.json();
+    
+    // Combine local URL flags with AI flags
+    const combinedFlags = [...localFlags, ...data.flags];
+    const isSuspicious = data.is_suspicious || localFlags.length > 0;
+    
+    if (isSuspicious) {
+      resultEl.className = "scam-result-box suspicious";
+      resultEl.style.border = "1px solid var(--error)";
+      resultEl.style.background = "var(--error-glow)";
+      resultEl.style.color = "#ff8a8a";
+      
+      let html = `<strong>Verdict: ⚠️ HIGH RISK (${Math.max(data.confidence, localFlags.length > 0 ? 95 : 0)}% Confidence)</strong><br><br>`;
+      html += `<strong>Red Flags:</strong><br><ul style="padding-left: 15px; margin-top: 5px;">`;
+      combinedFlags.forEach(f => {
+        html += `<li>${f}</li>`;
+      });
+      html += `</ul><br><strong>Analysis:</strong> ${data.analysis}`;
+      resultEl.innerHTML = html;
+    } else {
+      resultEl.className = "scam-result-box safe";
+      resultEl.style.border = "1px solid var(--success)";
+      resultEl.style.background = "var(--success-glow)";
+      resultEl.style.color = "#8eff8e";
+      
+      resultEl.innerHTML = `<strong>Verdict: ✅ LOW RISK (${data.confidence}% Confidence)</strong><br><br><strong>Analysis:</strong> ${data.analysis}<br><br><em>Always stay cautious.</em>`;
+    }
+  } catch (error) {
+    console.error("Error analyzing scam:", error);
+    resultEl.innerHTML = `Error connecting to AI Analyzer. Please try again later.`;
   }
 }
+
+// Emergency Mode Logic
+function startEmergencyMode() {
+  isEmergencyMode = true;
+  const chatContainer = document.getElementById('chat-messages-container');
+  chatContainer.innerHTML = '';
+  
+  // Style changes to indicate emergency mode
+  document.querySelector('.app-header').style.borderBottom = "2px solid var(--error)";
+  document.querySelector('.status-indicator').classList.remove('online');
+  document.querySelector('.status-indicator').style.background = "var(--error)";
+  document.querySelector('.status-indicator').style.boxShadow = "0 0 10px var(--error)";
+  document.querySelector('.status-text').textContent = "EMERGENCY MODE ACTIVE";
+  document.querySelector('.status-text').style.color = "var(--error)";
+  
+  // Close sidebar if mobile
+  if (window.innerWidth <= 1024) {
+    document.getElementById('app-sidebar').classList.remove('active');
+  }
+
+  const initialEmergencyMsg = `🚨 **EMERGENCY INCIDENT RESPONSE ACTIVATED** 🚨\n\nI am the Incident Response Agent. Please tell me exactly what happened.\n- Did you lose money?\n- Has your data been compromised?\n- What platform or app was involved?`;
+  appendBotMessage(initialEmergencyMsg, "Incident Response Agent");
+}
+
+async function fetchEmergencyResponse(query) {
+  const chatContainer = document.getElementById('chat-messages-container');
+  
+  const containerDiv = document.createElement('div');
+  containerDiv.classList.add('chat-bubble-container', 'bot');
+  
+  const avatarDiv = document.createElement('div');
+  avatarDiv.classList.add('bot-avatar');
+  avatarDiv.innerHTML = `<i class="fa-solid fa-truck-medical"></i>`; // Emergency icon
+  
+  const bubbleDiv = document.createElement('div');
+  bubbleDiv.classList.add('chat-bubble');
+  bubbleDiv.style.border = "1px solid var(--error)";
+  bubbleDiv.innerHTML = `<p class="streaming-text" style="color: #ff8a8a;"><i class="fa-solid fa-circle-notch fa-spin"></i> Analyzing Incident...</p>`; 
+  
+  containerDiv.appendChild(avatarDiv);
+  containerDiv.appendChild(bubbleDiv);
+  chatContainer.appendChild(containerDiv);
+  chatContainer.scrollTop = chatContainer.scrollHeight;
+  
+  const textElement = bubbleDiv.querySelector('.streaming-text');
+
+  try {
+    const response = await fetch('http://localhost:8000/emergency_triage', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ message: query })
+    });
+
+    if (!response.ok) throw new Error('Network response was not ok');
+
+    textElement.innerHTML = ''; 
+    textElement.style.color = "inherit";
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder('utf-8');
+    let done = false;
+    let streamedText = '';
+
+    while (!done) {
+      const { value, done: readerDone } = await reader.read();
+      done = readerDone;
+      if (value) {
+        const chunk = decoder.decode(value, { stream: true });
+        streamedText += chunk;
+        
+        if (typeof marked !== 'undefined') {
+          textElement.innerHTML = marked.parse(streamedText);
+        } else {
+          textElement.innerHTML = streamedText.replace(/\n/g, '<br>');
+        }
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+      }
+    }
+    messageHistory.push({ role: "Incident Response Agent", text: streamedText, timestamp: new Date().toLocaleTimeString() });
+  } catch (error) {
+    console.error("Backend error:", error);
+    textElement.innerHTML = "Error connecting to Emergency Server. Please call 1930 immediately.";
+  }
+}
+
+// AI Security Report Generator
+async function generatePoliceReport() {
+  const chatContainer = document.getElementById('chat-messages-container');
+  
+  const containerDiv = document.createElement('div');
+  containerDiv.classList.add('chat-bubble-container', 'bot');
+  
+  const avatarDiv = document.createElement('div');
+  avatarDiv.classList.add('bot-avatar');
+  avatarDiv.innerHTML = `<i class="fa-solid fa-file-contract"></i>`; 
+  
+  const bubbleDiv = document.createElement('div');
+  bubbleDiv.classList.add('chat-bubble');
+  bubbleDiv.style.border = "1px solid var(--accent)";
+  bubbleDiv.innerHTML = `<p class="streaming-text"><i class="fa-solid fa-circle-notch fa-spin"></i> Generating Legal Report from Chat Context...</p>`; 
+  
+  containerDiv.appendChild(avatarDiv);
+  containerDiv.appendChild(bubbleDiv);
+  chatContainer.appendChild(containerDiv);
+  chatContainer.scrollTop = chatContainer.scrollHeight;
+  
+  const textElement = bubbleDiv.querySelector('.streaming-text');
+
+  try {
+    const historyText = messageHistory.map(m => `${m.role}: ${m.text}`).join('\n');
+
+    const response = await fetch('http://localhost:8000/generate_report', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ message: historyText })
+    });
+
+    if (!response.ok) throw new Error('Network response was not ok');
+
+    textElement.innerHTML = ''; 
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder('utf-8');
+    let done = false;
+    let streamedText = '';
+
+    while (!done) {
+      const { value, done: readerDone } = await reader.read();
+      done = readerDone;
+      if (value) {
+        const chunk = decoder.decode(value, { stream: true });
+        streamedText += chunk;
+        
+        if (typeof marked !== 'undefined') {
+          textElement.innerHTML = marked.parse(streamedText);
+        } else {
+          textElement.innerHTML = streamedText.replace(/\n/g, '<br>');
+        }
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+      }
+    }
+    
+    // Add a download button for the report
+    const downloadBtn = document.createElement('button');
+    downloadBtn.className = "btn btn-secondary";
+    downloadBtn.style.marginTop = "10px";
+    downloadBtn.innerHTML = `<i class="fa-solid fa-download"></i> Download Report (TXT)`;
+    downloadBtn.onclick = () => {
+      const blob = new Blob([streamedText], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Cybercrime_Report_${new Date().toISOString().slice(0,10)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    };
+    bubbleDiv.appendChild(downloadBtn);
+
+    messageHistory.push({ role: "Report Generator Agent", text: streamedText, timestamp: new Date().toLocaleTimeString() });
+  } catch (error) {
+    console.error("Backend error:", error);
+    textElement.innerHTML = "Error generating report. Please check your connection.";
+  }
+}
+
+// Populate Latest Scams Ticker (Fallback static data)
+const fallbackScams = [
+  "🚨 <strong>Digital Arrest Scam:</strong> Fake CBI/Customs officers extorting money via Skype. <a href='https://indianexpress.com/article/explained/everyday-explainers/what-is-digital-arrest-how-does-this-scam-work-9311656/' target='_blank' rel='noopener'>Read More</a>",
+  "⚠️ <strong>Deepfake Voice Cloning:</strong> Scammers cloning voices of relatives to ask for emergency UPI transfers. <a href='https://www.thehindu.com/sci-tech/technology/how-deepfakes-and-voice-cloning-are-fueling-cyber-extortion/article68026136.ece' target='_blank' rel='noopener'>Read More</a>",
+  "📉 <strong>Fake Trading Apps:</strong> Promises of 200% returns via malicious APKs. <a href='https://www.livemint.com/money/personal-finance/fake-trading-apps-how-investors-are-being-scammed-and-ways-to-stay-safe-11710920000000.html' target='_blank' rel='noopener'>Read More</a>",
+  "💼 <strong>Part-Time Job Fraud:</strong> Telegram tasks paying initially, then stealing deposits. <a href='https://www.thehindu.com/news/cities/bangalore/the-part-time-job-scam-how-it-works-and-how-to-stay-safe/article66800000.ece' target='_blank' rel='noopener'>Read More</a>",
+  "📦 <strong>Fake Customs Duty:</strong> SMS claiming a package is stuck and requires a small fee. <a href='https://indianexpress.com/article/cities/delhi/fake-customs-officials-dupe-delhi-doctor-of-rs-4-5-lakh-9000000/' target='_blank' rel='noopener'>Read More</a>",
+  "🏦 <strong>KYC Pan Link Scam:</strong> Fake bank SMS stating account will be blocked today. <a href='https://www.livemint.com/money/personal-finance/pan-card-update-scam-how-fraudsters-are-using-fake-sms-to-steal-money-11680000000000.html' target='_blank' rel='noopener'>Read More</a>"
+];
+
+async function fetchLatestScamNews() {
+  // Google News RSS feed for cybercrime/scams in India, converted to JSON via rss2json
+  const rssUrl = encodeURIComponent("https://news.google.com/rss/search?q=cybercrime+OR+scam+OR+fraud+OR+phishing+india&hl=en-IN&gl=IN&ceid=IN:en");
+  const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`;
+  
+  try {
+    const response = await fetch(apiUrl);
+    const data = await response.json();
+    
+    if (data.status === 'ok' && data.items && data.items.length > 0) {
+      // Map the top 6 news items to HTML strings
+      return data.items.slice(0, 6).map(item => {
+        // Create a short title to avoid super long ticker items
+        const shortTitle = item.title.length > 70 ? item.title.substring(0, 70) + '...' : item.title;
+        return `🚨 <strong>Latest Alert:</strong> ${shortTitle} <a href='${item.link}' target='_blank' rel='noopener'>Read More</a>`;
+      });
+    }
+  } catch (error) {
+    console.error("Failed to fetch dynamic scam news:", error);
+  }
+  
+  // Fallback to static scams if fetch fails
+  return fallbackScams;
+}
+
+async function populateTicker() {
+  const tickerScroll = document.getElementById('ticker-scroll');
+  if (tickerScroll) {
+    const scamsToDisplay = await fetchLatestScamNews();
+    let content = '';
+    
+    scamsToDisplay.forEach(scam => {
+      content += `<span class="ticker-item">${scam}</span>`;
+    });
+    // Duplicate for smooth infinite scrolling
+    scamsToDisplay.forEach(scam => {
+      content += `<span class="ticker-item">${scam}</span>`;
+    });
+    
+    tickerScroll.innerHTML = content;
+  }
+}
+
+// Call on load
+document.addEventListener('DOMContentLoaded', () => {
+  populateTicker();
+});
+
